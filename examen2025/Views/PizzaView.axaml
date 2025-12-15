@@ -1,0 +1,314 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:p1="clr-namespace:Material.Styles.Assists;assembly=Material.Styles"
+             xmlns:vm="clr-namespace:examen2025.ViewModels"
+             xmlns:dialogHostAvalonia="clr-namespace:DialogHostAvalonia;assembly=DialogHost.Avalonia"
+             x:DataType="vm:PizzaViewModel"
+             mc:Ignorable="d"
+             d:DesignWidth="1080"
+             d:DesignHeight="780"
+             x:Class="examen2025.Views.PizzaView">
+    <Design.DataContext>
+        <vm:PizzaViewModel />
+    </Design.DataContext>
+    <Grid>
+        <dialogHostAvalonia:DialogHost ZIndex="3"
+                                       IsOpen="{Binding IsDialogOpen}"
+                                       Identifier="EntrantesDialog"
+                                       CloseOnClickAway="True">
+            <dialogHostAvalonia:DialogHost.DialogContent />
+        </dialogHostAvalonia:DialogHost>
+        <TabControl Name="tabcontrol"
+                    SelectedIndex="{Binding SelectedIndex}">
+            <TabControl.Items>
+                <!-- TAB PIZZA -->
+                <TabItem Header="PIZZA">
+                    <Grid ColumnDefinitions="250,300,250,*"
+                          RowDefinitions="100,50,50,50,50,50,50,50,80,80,50,50,*">
+                        <!-- <Grid.Background> -->
+                        <!--     <ImageBrush Source="avares://examen2025/Assets/harina.jpg" -->
+                        <!--                 Stretch="Fill" -->
+                        <!--                 Opacity=".5" /> -->
+                        <!-- </Grid.Background> -->
+                        <Image Grid.Row="1"
+                               Grid.Column="2"
+                               Grid.RowSpan="4"
+                               Height="300"
+                               Width="300"
+                               Source="{Binding ImagenPizza}" />
+
+                        <StackPanel Grid.Column="0"
+                                    Grid.Row="0"
+                                    Grid.ColumnSpan="4">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="CREA TU PIZZA"
+                                       FontWeight="Black"
+                                       Margin="0,20,0,0"
+                                       FontSize="30" />
+                            <TextBlock HorizontalAlignment="Center"
+                                       FontStyle="Italic"
+                                       FontStretch="ExtraExpanded"
+                                       FontWeight="ExtraLight"
+                                       Text="Elige un tipo de pizza, masa, tamaño e ingredientes extra"
+                                       FontSize="15" />
+                        </StackPanel>
+
+                        <ComboBox Grid.Row="1"
+                                  Grid.Column="1"
+                                  Name="ComboPizza"
+                                  SelectedValue="{Binding Pedido.Tipo}"
+                                  ItemsSource="{Binding ListaPizzas}"
+                                  PlaceholderText="Selecciona una tipo">
+                            <Interaction.Behaviors>
+                                <EventTriggerBehavior EventName="SelectionChanged">
+                                    <InvokeCommandAction Command="{Binding SelectPizzaCommand}"
+                                                         CommandParameter="{Binding ElementName=ComboPizza, Path=SelectedItem}" />
+                                </EventTriggerBehavior>
+                            </Interaction.Behaviors>
+                        </ComboBox>
+
+                        <ComboBox Grid.Row="2"
+                                  Grid.Column="1"
+                                  SelectedValue="{Binding Pedido.Masa}"
+                                  ItemsSource="{Binding ListaMasas}"
+                                  PlaceholderText="Indica la masa" />
+
+                        <ComboBox Grid.Row="3"
+                                  SelectedValue="{Binding Pedido.Tamano}"
+                                  Grid.Column="1"
+                                  ItemsSource="{Binding ListaTamanos}"
+                                  PlaceholderText="Tamaño pizza" />
+
+                        <ComboBox Grid.Row="4"
+                                  ItemsSource="{Binding ListaExtras}"
+                                  Grid.Column="1"
+                                  SelectedValue="{Binding Pedido.Iextra1}"
+                                  PlaceholderText="Ingrediente extra 1" />
+                        <CheckBox Grid.Row="5"
+                                  Name="CheckExtra"
+                                  Grid.Column="1"
+                                  IsChecked="{Binding Iextra2}"
+                                  HorizontalAlignment="Center"
+                                  Content="Añadir otro ingrediente extra">
+                        </CheckBox>
+
+                        <ComboBox Grid.Row="6"
+                                  IsVisible="{Binding Iextra2}"
+                                  Grid.Column="1"
+                                  SelectedValue="{Binding Pedido.Iextra2}"
+                                  ItemsSource="{Binding ListaExtras}"
+                                  PlaceholderText="Ingrediente extra 2" />
+                        <TextBlock Grid.Row="7"
+                                   Grid.Column="1"
+                                   Text="DATOS DE CONTACTO"
+                                   Grid.ColumnSpan="2"
+                                   HorizontalAlignment="Stretch"
+                                   Background="Black"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"
+                                   TextAlignment="Center"
+                                   FontSize="20"
+                                   Foreground="White" />
+                        <UniformGrid Grid.Row="8"
+                                     Grid.Column="1"
+                                     Columns="2"
+                                     Rows="2"
+                                     Grid.RowSpan="2"
+                                     Grid.ColumnSpan="2">
+                            <TextBox Theme="{StaticResource FilledTextBox}"
+                                     p1:TextFieldAssist.Label="Indica tu nombre"
+                                     Text="{Binding Pedido.Nombre}" />
+                            <TextBox Theme="{StaticResource FilledTextBox}"
+                                     Text="{Binding Pedido.Email}"
+                                     p1:TextFieldAssist.Label="Indica tu email" />
+                            <TextBox Theme="{StaticResource FilledTextBox}"
+                                     Text="{Binding Pedido.Telefono}"
+                                     p1:TextFieldAssist.Label="Teléfono" />
+                            <TextBox Theme="{StaticResource FilledTextBox}"
+                                     p1:TextFieldAssist.Label="Confirma tu teléfono"
+                                     Text="{Binding Pedido.ConfirmarTelefono}" />
+                        </UniformGrid>
+
+
+                        <TextBlock Grid.Row="10"
+                                   Grid.ColumnSpan="2"
+                                   Grid.Column="1"
+                                   Foreground="Red" FontSize="20"
+                                   FontWeight="DemiBold"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding MsgPizza}"
+                                   HorizontalAlignment="Center" />
+                        <Button Grid.Row="11"
+                                Grid.ColumnSpan="2"
+                                Grid.Column="1"
+                                Width="200"
+                                Height="30"
+                                Command="{Binding IrADatosCommand}"
+                                Content="SIGUIENTE" />
+                    </Grid>
+                </TabItem>
+
+                <!-- TAB RESUMEN -->
+                <TabItem Header="RESUMEN">
+                    <Grid RowDefinitions="100,50">
+                        <Grid.Background>
+                            <ImageBrush Source="avares://examen2025/Assets/summary.png"
+                                        Stretch="Fill" />
+                        </Grid.Background>
+                        <StackPanel Grid.Column="0"
+                                    Grid.Row="0">
+                            <TextBlock HorizontalAlignment="Center"
+                                       Text="RESUMEN DEL PEDIDO"
+                                       FontWeight="Black"
+                                       Margin="0,20,0,0"
+                                       FontSize="30" />
+                            <TextBlock HorizontalAlignment="Center"
+                                       FontStyle="Italic"
+                                       FontStretch="ExtraExpanded"
+                                       FontWeight="ExtraLight"
+                                       Text="Aquí esta el resumen del pedido. Por favor revísalo."
+                                       FontSize="15" />
+                        </StackPanel>
+                        <Grid Grid.Row="1"
+                              HorizontalAlignment="Center"
+                              RowDefinitions="0,30,30,30,30,30,30,30,50,20,30,30,30,30,60"
+                              ColumnDefinitions="100,100">
+                            <TextBlock Grid.Row="1"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Classes="titulo"
+                                       Text="ESTILO PIZZA" />
+
+                            <!--TIPO-->
+                            <TextBlock Grid.Row="2"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="Tipo:" />
+                            <TextBlock Grid.Row="2"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Tipo}" />
+
+                            <!--MASA-->
+                            <TextBlock Grid.Row="3"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="Masa:" />
+                            <TextBlock Grid.Row="3"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Masa}" />
+
+                            <!--TAMAÑO-->
+                            <TextBlock Grid.Row="4"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="Tamaño:" />
+                            <TextBlock Grid.Row="4"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Tamano}" />
+
+                            <!--IEXTRA1-->
+                            <TextBlock Grid.Row="5"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="I.Extra 1:" />
+                            <TextBlock Grid.Row="5"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Iextra1}" />
+
+                            <!--IEXTRA2-->
+                            <TextBlock Grid.Row="6"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="I.Extra 2:" />
+                            <TextBlock Grid.Row="6"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Iextra2}" />
+
+                            <TextBlock Grid.Row="7"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Classes="titulo"
+                                       Text="ENTRANTES" />
+
+                            <!--LISTA DE ENTRANTES-->
+                            <ListBox Grid.Row="8"
+                                     Grid.Column="0"
+                                     Grid.ColumnSpan="2"
+                                     Grid.RowSpan="2"
+                                     ItemsSource="{Binding Pedido.Entrantes}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Width="20"
+                                                   Height="20"
+                                                   Margin="2"
+                                                   Stretch="Fill"
+                                                   Source="{Binding ImagePath}" />
+                                            <TextBlock Margin="10,0,0,0"
+                                                       Text="{Binding Name}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+
+                            <TextBlock Grid.Row="10"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Classes="titulo"
+                                       Text="DATOS CLIENTE" />
+
+                            <!--NOMBRE-->
+                            <TextBlock Grid.Row="11"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="Nombre:" />
+                            <TextBlock Grid.Row="11"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Nombre}" />
+
+                            <!--CORREO-->
+                            <TextBlock Grid.Row="12"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="Correo:" />
+                            <TextBlock Grid.Row="12"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Email}" />
+
+                            <!--TELEFONO-->
+                            <TextBlock Grid.Row="13"
+                                       Grid.Column="0"
+                                       Classes="resumen"
+                                       Text="Telefono:" />
+                            <TextBlock Grid.Row="13"
+                                       Grid.Column="1"
+                                       Classes="resumenValor"
+                                       Text="{Binding Pedido.Telefono}" />
+                            <Button Grid.Row="14"
+                                    Grid.ColumnSpan="2"
+                                    Grid.Column="0"
+                                    Width="200"
+                                    VerticalAlignment="Bottom"
+                                    Classes="light"
+                                    Content="ANTERIOR"
+                                    Command="{Binding IrAtrasCommand}" />
+                        </Grid>
+                    </Grid>
+
+                </TabItem>
+            </TabControl.Items>
+
+
+        </TabControl>
+    </Grid>
+
+</UserControl>

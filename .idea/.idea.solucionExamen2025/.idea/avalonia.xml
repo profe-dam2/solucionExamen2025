@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="examen2025/App.axaml" value="examen2025/examen2025.csproj" />
+        <entry key="examen2025/Styles/Styles.axaml" value="examen2025/examen2025.csproj" />
+        <entry key="examen2025/Views/Dialogs/EntrantesDialog.axaml" value="examen2025/examen2025.csproj" />
+        <entry key="examen2025/Views/HomeView.axaml" value="examen2025/examen2025.csproj" />
+        <entry key="examen2025/Views/MainWindow.axaml" value="examen2025/examen2025.csproj" />
+        <entry key="examen2025/Views/PizzaView.axaml" value="examen2025/examen2025.csproj" />
+      </map>
+    </option>
+  </component>
+</project>
